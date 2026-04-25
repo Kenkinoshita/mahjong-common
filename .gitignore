@@ -1,0 +1,7 @@
+node_modules
+dist
+/.husky/_
+
+# Editor directories and files
+.vscode/*
+!.vscode/settings.sample.json
