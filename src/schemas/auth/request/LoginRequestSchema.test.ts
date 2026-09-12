@@ -1,13 +1,13 @@
-import { LoginRequestSchema } from '@common/schemas/auth/request/LoginRequestSchema';
+import { loginRequestSchema } from '@common/schemas/auth/request/loginRequestSchema';
 
-describe('LoginRequestSchema', () => {
+describe('loginRequestSchema', () => {
   it('should parse valid login request data', () => {
     const data = {
       email: 'user@example.com',
       password: 'password',
     };
 
-    expect(LoginRequestSchema.safeParse(data).success).toBe(true);
+    expect(loginRequestSchema.safeParse(data).success).toBe(true);
   });
 
   it('should reject an invalid email address', () => {
@@ -16,7 +16,7 @@ describe('LoginRequestSchema', () => {
       password: 'password',
     };
 
-    expect(LoginRequestSchema.safeParse(data).success).toBe(false);
+    expect(loginRequestSchema.safeParse(data).success).toBe(false);
   });
 
   it('should reject an empty password', () => {
@@ -25,6 +25,6 @@ describe('LoginRequestSchema', () => {
       password: '',
     };
 
-    expect(LoginRequestSchema.safeParse(data).success).toBe(false);
+    expect(loginRequestSchema.safeParse(data).success).toBe(false);
   });
 });

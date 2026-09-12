@@ -1,8 +1,8 @@
 import z from 'zod';
 
-export const LoginRequestSchema = z.object({
+export const loginRequestSchema = z.object({
   email: z.email(),
   password: z.string().min(1),
 });
 
-export type LoginRequest = z.infer<typeof LoginRequestSchema>;
+export type LoginRequest = z.infer<typeof loginRequestSchema>;

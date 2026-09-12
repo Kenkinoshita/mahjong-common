@@ -1,7 +1,7 @@
 import z from 'zod';
 
-export const CurrentUserResponseSchema = z.object({
+export const currentUserResponseSchema = z.object({
   userId: z.number().int().positive(),
 });
 
-export type CurrentUserResponse = z.infer<typeof CurrentUserResponseSchema>;
+export type CurrentUserResponse = z.infer<typeof currentUserResponseSchema>;

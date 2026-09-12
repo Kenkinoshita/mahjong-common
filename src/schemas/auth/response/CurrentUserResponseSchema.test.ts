@@ -1,12 +1,12 @@
-import { CurrentUserResponseSchema } from '@common/schemas/auth/response/CurrentUserResponseSchema';
+import { currentUserResponseSchema } from '@common/schemas/auth/response/currentUserResponseSchema';
 
-describe('CurrentUserResponseSchema', () => {
+describe('currentUserResponseSchema', () => {
   it('should parse a valid current user response', () => {
     const data = {
       userId: 1,
     };
 
-    expect(CurrentUserResponseSchema.safeParse(data).success).toBe(true);
+    expect(currentUserResponseSchema.safeParse(data).success).toBe(true);
   });
 
   it('should reject a non-integer userId', () => {
@@ -14,7 +14,7 @@ describe('CurrentUserResponseSchema', () => {
       userId: 1.5,
     };
 
-    expect(CurrentUserResponseSchema.safeParse(data).success).toBe(false);
+    expect(currentUserResponseSchema.safeParse(data).success).toBe(false);
   });
 
   it('should reject a non-positive userId', () => {
@@ -22,7 +22,7 @@ describe('CurrentUserResponseSchema', () => {
       userId: 0,
     };
 
-    expect(CurrentUserResponseSchema.safeParse(data).success).toBe(false);
+    expect(currentUserResponseSchema.safeParse(data).success).toBe(false);
   });
 
   it('should reject a non-number userId', () => {
@@ -30,6 +30,6 @@ describe('CurrentUserResponseSchema', () => {
       userId: '1',
     };
 
-    expect(CurrentUserResponseSchema.safeParse(data).success).toBe(false);
+    expect(currentUserResponseSchema.safeParse(data).success).toBe(false);
   });
 });

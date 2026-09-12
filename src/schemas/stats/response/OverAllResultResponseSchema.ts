@@ -1,6 +1,6 @@
 import z from 'zod';
 
-const OverAllResultResponseItemSchema = z.object({
+const overAllResultResponseItemSchema = z.object({
   rank: z.number(),
   name: z.string(),
   point: z.number(),
@@ -11,6 +11,6 @@ const OverAllResultResponseItemSchema = z.object({
   rentaiRate: z.number(),
 });
 
-export const OverAllResultResponseSchema = z.array(OverAllResultResponseItemSchema);
+export const overAllResultResponseSchema = z.array(overAllResultResponseItemSchema);
 
-export type OverAllResultResponse = z.infer<typeof OverAllResultResponseSchema>;
+export type OverAllResultResponse = z.infer<typeof overAllResultResponseSchema>;

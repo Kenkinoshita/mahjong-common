@@ -1,6 +1,6 @@
-import { OverAllResultResponseSchema } from '@common/schemas/stats/response/OverAllResultResponseSchema';
+import { overAllResultResponseSchema } from '@common/schemas/stats/response/overAllResultResponseSchema';
 
-describe('OverAllResultResponseSchema', () => {
+describe('overAllResultResponseSchema', () => {
   it('should parse valid data', () => {
     const data = [
       {
@@ -14,7 +14,7 @@ describe('OverAllResultResponseSchema', () => {
         rentaiRate: 0.3,
       },
     ];
-    expect(() => OverAllResultResponseSchema.parse(data)).not.toThrow();
+    expect(() => overAllResultResponseSchema.parse(data)).not.toThrow();
   });
 
   it('should throw an error for invalid data', () => {
@@ -30,6 +30,6 @@ describe('OverAllResultResponseSchema', () => {
         rentaiRate: 0.3,
       },
     ];
-    expect(() => OverAllResultResponseSchema.parse(data)).toThrow();
+    expect(() => overAllResultResponseSchema.parse(data)).toThrow();
   });
 });
