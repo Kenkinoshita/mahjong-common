@@ -7,6 +7,6 @@ export default defineConfig({
     environment: 'node',
   },
   resolve: {
-    alias: [{ find: '@common', replacement: '/src/' }],
+    alias: [{ find: '@common', replacement: new URL('./src/', import.meta.url).pathname }],
   },
 });
